@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+AI Workflows is a minimal Next.js + shadcn/ui starter for a product that will construct AI agent workflows to build software solutions.
+
+It includes:
+- Landing page (`/`)
+- Mock login (`/login`)
+- Protected dashboard (`/dashboard`)
 
 ## Getting Started
 
-First, run the development server:
+Install deps and run the dev server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mock credentials
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Email: `demo@aiworkflows.dev`
+- Password: `demo123`
 
-## Learn More
+## Claude API
 
-To learn more about Next.js, take a look at the following resources:
+To connect a Claude agent, set a server env var:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+# .env.local
+ANTHROPIC_API_KEY=your_key_here
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
+- Auth is intentionally mock/simple: a cookie is set on login and `middleware.ts` guards `/dashboard`.
+- See the docs in `docs/` for the intended domain model and next steps.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Docs
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `docs/project-structure.md`
+- `docs/auth.md`
+- `docs/claude-connection.md`
+- `docs/ai-agent-workflows.md`
+- `docs/architecture.md`
+
+## Tech
+
+- Next.js (App Router) + React + TypeScript
+- Tailwind CSS + shadcn/ui
+- Server Actions for login/logout
+
+## Scripts
+
+```bash
+npm run lint
+npm run build
+npm start
+```
